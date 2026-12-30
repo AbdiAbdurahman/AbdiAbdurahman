@@ -36,18 +36,12 @@ source is private, numbers are not. every one comes from a real benchmark or tes
 
 **code intelligence engine.** parses seven languages into a symbol graph, searches it four ways at once, and runs an agent whose patches have to survive a sandbox and a human.
 
-```mermaid
-flowchart LR
-  C[commit] --> T[tree-sitter] --> R[resolver] --> G[(symbol graph)]
-  T --> E[embedder] --> V[(pgvector)]
-  Q[query] --> F{fusion}
-  G --> F
-  V --> F
-  B[(BM25)] --> F
-  F --> A[agent] --> S[sandbox] --> H[human approval]
-  H ~~~ pad["&emsp;&emsp;&emsp;&emsp;"]:::hide
-  classDef hide fill:none,stroke:none
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/atlas-dark.svg">
+    <img src="assets/diagrams/atlas-light.svg" width="100%" alt="how atlas works: a commit goes through tree-sitter, the resolver and the embedder into a symbol graph and pgvector. a query is answered by fusing them with BM25. the agent uses the result, and its patch needs the sandbox and human approval.">
+  </picture>
+</p>
 
 <p align="center">
   <img src="assets/atlas.gif" width="85%" alt="atlas demo: a question in plain words, the file that answers it, and the dependency graph" />
@@ -70,17 +64,12 @@ flowchart LR
 
 **zero trust gateway for services and ai agents.** verifies identity, asks policy, writes the decision to a log, and only then forwards the request.
 
-```mermaid
-flowchart LR
-  C[user / service / agent] -->|token| G[gateway, Go]
-  G <-->|250 ms budget| O[OPA]
-  G -->|1. record| R[(Redis Streams)]
-  G -->|2. signed assertion| S[service]
-  R --> W[audit writer, Go] --> P[(hash chain)]
-  R --> D[detection] --> I[alerts]
-  I ~~~ pad["&emsp;&emsp;&emsp;&emsp;"]:::hide
-  classDef hide fill:none,stroke:none
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/aegis-dark.svg">
+    <img src="assets/diagrams/aegis-light.svg" width="100%" alt="how aegis works: a user, service or agent sends a token to the gateway, written in Go. it asks OPA within a 250 ms budget, records the decision in Redis Streams, then forwards a signed assertion to the service. the audit writer extends the hash chain, and detection raises alerts.">
+  </picture>
+</p>
 
 <p align="center">
   <img src="assets/aegis.gif" width="85%" alt="aegis console on test data: an alert about an ai agent that asked for a tool it may not use, and the incident opened from it" />
@@ -104,16 +93,12 @@ flowchart LR
 
 **trip planner where the llm never decides feasibility.** the model proposes, OR-Tools CP-SAT schedules, and a verifier that shares no code with the solver checks the result.
 
-```mermaid
-flowchart LR
-  U[prompt] --> L[local llm] --> P[candidate places] --> S[CP-SAT]
-  M[(OpenStreetMap)] --> P
-  S --> V{verifier}
-  V -->|valid| T[versioned trip]
-  S -->|infeasible| X[minimal conflict + fix]
-  T ~~~ pad["&emsp;&emsp;&emsp;&emsp;"]:::hide
-  classDef hide fill:none,stroke:none
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/roam-dark.svg">
+    <img src="assets/diagrams/roam-light.svg" width="100%" alt="how roam works: a prompt goes to a local llm, which with OpenStreetMap gives candidate places. CP-SAT schedules them. a verifier passes valid trips on, and infeasible ones become a minimal conflict with a fix.">
+  </picture>
+</p>
 
 <p align="center">
   <img src="assets/roam.gif" width="85%" alt="roam on development data with a scripted assistant: three days in tokyo are planned, thinned out, and restored with undo" />
@@ -135,15 +120,12 @@ flowchart LR
 
 **encrypted, searchable memory of your mac's screen.** native Swift, and everything stays on the device.
 
-```mermaid
-flowchart LR
-  K[ScreenCaptureKit] --> D[dedupe] --> O[Vision ocr] --> R[redact] --> E[embed] --> S[(ChaCha20 SQLite)]
-  Q[query] --> F{RRF}
-  S -->|FTS5 / BM25| F
-  S -->|vectors| F
-  F ~~~ pad["&emsp;&emsp;&emsp;&emsp;"]:::hide
-  classDef hide fill:none,stroke:none
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/rewind-dark.svg">
+    <img src="assets/diagrams/rewind-light.svg" width="100%" alt="how rewind works: ScreenCaptureKit, dedupe, Vision ocr, redact and embed lead into an encrypted SQLite store. a query fuses FTS5 / BM25 and vector results with RRF.">
+  </picture>
+</p>
 
 | benchmark, M2, sample screens | result |
 | :-- | --: |

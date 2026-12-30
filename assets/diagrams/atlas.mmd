@@ -1,0 +1,8 @@
+flowchart LR
+  C[commit] --> T[tree-sitter] --> R[resolver] --> G[(symbol graph)]
+  T --> E[embedder] --> V[(pgvector)]
+  Q[query] --> F{fusion}
+  G --> F
+  V --> F
+  B[(BM25)] --> F
+  F --> A[agent] --> S[sandbox] --> H[human approval]

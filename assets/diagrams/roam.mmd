@@ -1,0 +1,6 @@
+flowchart LR
+  U[prompt] --> L[local llm] --> P[candidate places] --> S[CP-SAT]
+  M[(OpenStreetMap)] --> P
+  S --> V{verifier}
+  V -->|valid| T[versioned trip]
+  S -->|infeasible| X[minimal conflict + fix]

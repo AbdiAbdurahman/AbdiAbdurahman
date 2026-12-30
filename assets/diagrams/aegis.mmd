@@ -1,0 +1,7 @@
+flowchart LR
+  C[user / service / agent] -->|token| G[gateway, Go]
+  G <-->|250 ms budget| O[OPA]
+  G -->|1. record| R[(Redis Streams)]
+  G -->|2. signed assertion| S[service]
+  R --> W[audit writer, Go] --> P[(hash chain)]
+  R --> D[detection] --> I[alerts]

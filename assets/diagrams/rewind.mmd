@@ -1,0 +1,5 @@
+flowchart LR
+  K[ScreenCaptureKit] --> D[dedupe] --> O[Vision ocr] --> R[redact] --> E[embed] --> S[(ChaCha20 SQLite)]
+  Q[query] --> F{RRF}
+  S -->|FTS5 / BM25| F
+  S -->|vectors| F
