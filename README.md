@@ -45,6 +45,8 @@ flowchart LR
   V --> F
   B[(BM25)] --> F
   F --> A[agent] --> S[sandbox] --> H[human approval]
+  H ~~~ pad["&emsp;&emsp;&emsp;&emsp;"]:::hide
+  classDef hide fill:none,stroke:none
 ```
 
 <p align="center">
@@ -76,6 +78,8 @@ flowchart LR
   G -->|2. signed assertion| S[service]
   R --> W[audit writer, Go] --> P[(hash chain)]
   R --> D[detection] --> I[alerts]
+  I ~~~ pad["&emsp;&emsp;&emsp;&emsp;"]:::hide
+  classDef hide fill:none,stroke:none
 ```
 
 <p align="center">
@@ -107,6 +111,8 @@ flowchart LR
   S --> V{verifier}
   V -->|valid| T[versioned trip]
   S -->|infeasible| X[minimal conflict + fix]
+  T ~~~ pad["&emsp;&emsp;&emsp;&emsp;"]:::hide
+  classDef hide fill:none,stroke:none
 ```
 
 <p align="center">
@@ -135,6 +141,8 @@ flowchart LR
   Q[query] --> F{RRF}
   S -->|FTS5 / BM25| F
   S -->|vectors| F
+  F ~~~ pad["&emsp;&emsp;&emsp;&emsp;"]:::hide
+  classDef hide fill:none,stroke:none
 ```
 
 | benchmark, M2, sample screens | result |
