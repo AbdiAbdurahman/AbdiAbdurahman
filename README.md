@@ -72,18 +72,20 @@ source is private, numbers are not. every one comes from a real benchmark or tes
 </p>
 
 <p align="center">
-  <img src="assets/aegis.gif" width="85%" alt="aegis console on test data: an alert about an ai agent that asked for a tool it may not use, and the incident opened from it" />
+  <a href="https://aegis-demo.abdimoabdurahman.workers.dev"><img src="assets/aegis.gif" width="85%" alt="aegis recorded demo: an alert about an ai agent that called tools it may not use, the incident with its timeline, and the policy simulator refusing the agent a delete" /></a>
 </p>
+
+<p align="center"><b><a href="https://aegis-demo.abdimoabdurahman.workers.dev">open the recorded demo</a></b> · simulated attacks on made up people, and the real policy running in your browser</p>
 
 | benchmark, one machine, 4 cores | result |
 | :-- | --: |
-| authorization p95 at 100 req/s | **2.84 ms** |
-| throughput, 128 clients | **1,019 req/s**, 9,335 without the gateway |
+| authorization p95 at 100 req/s | **2.8 ms** |
+| throughput, 32 clients | **910 req/s**, 8,162 without the gateway |
 | forbidden requests refused under attack | **963 / 963** |
 | allowed without a record, `SIGKILL` on 5 services in turn | **0 / 10,000** |
-| hash chain verified | **726,275 records** |
-| attack to committed alert, p95 | **39.6 ms** |
-| detection on independent synthetic traffic | 70% recall, 49% precision |
+| hash chain verified | **794,246 records** |
+| attack to committed alert, p95 | **29 ms** idle, 56 ms under load |
+| detection on independent synthetic traffic | 55% recall, 70% precision |
 
 - fails closed. OPA slow, Redis full or an invalid answer all end in a `503`, never in a pass.
 - upstreams trust no headers. each request carries a signed assertion that works once, bound to one action and one object.
