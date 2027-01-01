@@ -49,15 +49,16 @@ source is private, numbers are not. every one comes from a real benchmark or tes
 
 | benchmark | atlas | baseline |
 | :-- | --: | --: |
-| search recall@10, 79 queries | **77%** | 47% `git grep` |
-| call and type edges, precision | **93.6%** | 63.4% name matching |
-| reindex Django after a commit touching 10 files | **1.8 s** | 55 s full reindex |
-| search p95 on Django, 10 clients | **142 ms** | |
+| search recall@10, 79 queries | **90%** | 47% `git grep` |
+| call and type edges, precision | **93.9%** | 63.4% name matching |
+| reindex Django after a commit touching 10 files | **2.7 s** | 65 s full reindex |
+| search p95 on Django, 10 clients | **143 ms** | |
 | sandbox escape attempts blocked | **28 / 28** | |
-| agent tasks solved, small local model, 2 runs | 8 and 11 / 17 | 3 / 17 single call |
+| agent tasks solved, free local model, 2 runs | 14 and 11 / 17 | 10 / 17 single call |
+| the same with a smaller model, 2 runs | 7 and 7 / 17 | 2 / 17 single call |
 
 - Postgres is the queue, the event log and the vector store. jobs are leased, so when a worker dies another one picks up its job.
-- every edge is tagged `exact` or `heuristic`. in the benchmark, 2,309 of 2,310 `exact` edges were right.
+- every edge is tagged `exact` or `heuristic`. in the benchmark, 2,475 of 2,480 `exact` edges were right.
 - sandbox: no network, root filesystem locked to reads, dropped capabilities, no root user. no isolation available means no execution.
 
 ## `~/src/aegis`
