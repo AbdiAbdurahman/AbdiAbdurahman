@@ -54,7 +54,7 @@ source is private, numbers are not. every one comes from a real benchmark or tes
 | reindex Django after a commit touching 10 files | **2.7 s** | 65 s full reindex |
 | search p95 on Django, 10 clients | **143 ms** | |
 | sandbox escape attempts blocked | **28 / 28** | |
-| agent tasks solved, free local model, 2 runs | 14 and 11 / 17 | 10 / 17 single call |
+| agent tasks solved, free local model, 5 runs | **63 / 85** | 10 / 17 single call |
 | the same with a smaller model, 2 runs | 7 and 7 / 17 | 2 / 17 single call |
 
 - Postgres is the queue, the event log and the vector store. jobs are leased, so when a worker dies another one picks up its job.
@@ -109,11 +109,11 @@ source is private, numbers are not. every one comes from a real benchmark or tes
 
 | benchmark | roam | greedy |
 | :-- | --: | --: |
-| valid schedules, 98 solvable random trips | **98** | 87 |
-| hard constraints broken, 14,000+ checks | **0** | 17 |
-| replan one day | **0.03 to 0.26 s** | |
+| valid schedules, 98 solvable random trips | **98** | 86 |
+| hard constraints broken, 14,000+ checks | **0** | 18 |
+| replan one day | **0.04 to 0.20 s** | |
 | impossible trips explained correctly | **32 / 32** | |
-| agent scenarios, local model on development data | **50 / 54** | |
+| agent scenarios on development data, 19 of them need the local model | **80 / 80** | |
 
 - each day is a circuit, each visit a set of slot literals, and each arc implies `end[i] + travel <= start[j]`.
 - a greedy pass seeds CP-SAT with a complete hint and is the fallback if time runs out.
